@@ -22,7 +22,8 @@ class MediaController extends Controller
             $manager = new MediaManager($path);
             $manager->select_fn = $request->get('CKEditorFuncNum', 3);
 
-            $content->header('Media manager');
+            $title = __('admin.media_manager');
+            $content->header($title === 'admin.media_manager' ? 'Media manager' : $title);
             $content->body(view("ziix-admin-ext-media::$view", [
                 'list' => $manager->ls(),
                 'view' => $view,

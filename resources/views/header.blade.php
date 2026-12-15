@@ -47,13 +47,20 @@
             </div>
             <!-- /.card-body -->
             <div class="card-body">
-                <nav class="breadcrumb-nav">
+                {{-- the folder path, only once inside a folder: at the top it was a lone icon on its own row --}}
+                @if (!empty($nav))
+                <nav class="breadcrumb-nav" aria-label="breadcrumb">
                     <ol class="breadcrumb" style="margin: -10px 0 6px 10px;">
 
-                        <li class="breadcrumb-item"><a href="{{ route('media-index') }}?select={{$select}}&CKEditorFuncNum={{$CKEditorFuncNum}}"><i class="icon-th-large"></i> </a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('media-index') }}?view={{$view}}&select={{$select}}&CKEditorFuncNum={{$CKEditorFuncNum}}" title="/"><i class="icon-home"></i></a></li>
 
                         @foreach($nav as $item)
-                            <li class="breadcrumb-item"><a href="{{ $item['url'] }}&view={{$view}}&select={{$select}}&CKEditorFuncNum={{$CKEditorFuncNum}}"> {{ $item['name'] }}</a></li>
+                            @if ($loop->last)
+                            <li class="breadcrumb-item active" aria-current="page">{{ $item['name'] }}</li>
+                            @else
+                            <li class="breadcrumb-item"><a href="{{ $item['url'] }}&view={{$view}}&select={{$select}}&CKEditorFuncNum={{$CKEditorFuncNum}}">{{ $item['name'] }}</a></li>
+                            @endif
                         @endforeach
                     </ol>
                 </nav>
+                @endif
